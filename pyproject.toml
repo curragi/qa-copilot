@@ -1,0 +1,11 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qa-copilot"
+version = "0.1.0"
+description = "Proyecto for a qa copilot"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
