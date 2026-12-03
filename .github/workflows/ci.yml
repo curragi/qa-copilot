@@ -1,0 +1,48 @@
+# Nombre que verás en la pestaña "Actions" de GitHub
+name: CI
+
+# CUÁNDO se ejecuta
+on:
+  push:
+    branches: [main]   # al subir cambios directamente a main
+  pull_request:        # y en cada Pull Request
+
+# Permisos mínimos: el workflow solo necesita leer el código.
+# Buena práctica de seguridad: dar siempre el menor permiso posible.
+permissions:
+  contents: read
+
+jobs:
+  # "test" es el nombre del job; puedes poner el que quieras
+  test:
+    # La máquina virtual donde se ejecuta: Linux, siempre limpia
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descarga tu código en la máquina virtual (empieza vacía)
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      # 2. Instala uv y la versión de Python que le indicamos
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      # 3. Instala el proyecto y las dependencias EXACTAS de uv.lock,
+      #    incluido el grupo "dev" (pytest y ruff).
+      #    --locked falla si uv.lock no está al día con pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # 4. Busca errores y malas prácticas
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      # 5. Comprueba el formato SIN modificar nada
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      # 6. Ejecuta los tests
+      - name: Run tests
+        run: uv run pytest
