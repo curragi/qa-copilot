@@ -5,7 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "qa-copilot"
 version = "0.1.0"
-description = "Proyecto for a qa copilot"
+description = "AI-powered QA copilot that generates test cases and automated tests."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
